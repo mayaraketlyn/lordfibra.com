@@ -1,0 +1,2299 @@
+:root{
+--primary:#ff0000;
+--dark-bg:#050505;
+--card-bg:#111111;
+--text-light:#ffffff;
+--text-muted:#b0b0b0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+background:var(--card-bg);
+color:var(--text-light);
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+opacity:.15;
+z-index:-1;
+}
+
+/* HEADER */
+header {
+background: rgba(0, 0, 0, 0.9);
+padding: 15px 5%;
+display:flex;
+justify-content:center;/* Centraliza o conteúdo horizontalmente */
+align-items:center;/* Centraliza o conteúdo verticalmente */
+position:fixed;/* Mantém o header fixo no topo */
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+border-bottom:2px solid var(--primary);
+background-color:#000;
+transition:all 0.3s ease;
+}
+
+/* Garante que o container interno (onde estão logo e links) use flex */
+.header-actions {
+gap:20px;
+align-items:center;
+}
+
+/* Espaçamento para o conteúdo não ficar escondido atrás do header fixo */
+body {
+padding-top: 80px;
+}
+
+/* Estilo dos links no header */
+.simples {
+color:#ffffff;
+text-decoration:none;
+font-family: Arial, sans-serif;
+font-weight: bold;
+font-size: 16px;
+transition: color 0.3s;
+}
+
+.simples:hover {
+color: var(--primary);
+}
+
+.plan-card {
+width: 320px;
+background-color: var(--brand-red);
+border-radius: 15px;
+overflow: hidden;
+color: white;
+font-family: 'Arial', sans-serif;
+text-align: center;
+box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Cabeçalho Vermelho */
+.plan-header {
+padding: 20px 10px;
+}
+
+.plan-header h3 {
+font-size: 38px;
+margin: 0;
+font-weight: 900;
+}
+
+.plan-header h4 {
+font-size: 18px;
+margin: 5px 0;
+font-weight: bold;
+}
+
+.rocket-img {
+width: 500px;
+margin: 15px 0;
+}
+
+
+
+.price-bar .currency { font-size: 18px; vertical-align: middle; }
+.price-bar .price { font-size: 50px; font-weight: bold; }
+.price-bar .month { font-size: 16px; }
+.fiber-text { margin: 5px 0 0; font-size: 22px; }
+
+/* Lista de Benefícios */
+.plan-body {
+padding: 20px;
+}
+
+.plan-list {
+list-style: none;
+padding: 0;
+text-align: left;
+display: inline-block;
+}
+
+.plan-list li {
+font-size: 16px;
+margin-bottom: 10px;
+font-weight: bold;
+}
+
+.check {
+background: white;
+color: var(--brand-red);
+border-radius: 3px;
+padding: 0 2px;
+font-size: 12px;
+margin-right: 8px;
+}
+
+/* Apps */
+.apps-container {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin: 15px 0;
+}
+
+.app-icon {
+width: 45px;
+height: 45px;
+border-radius: 8px;
+}
+
+.app-icon.small {
+width: 35px;
+height: 35px;
+}
+
+.apps-sub {
+font-size: 14px;
+font-weight: bold;
+margin-top: 20px;
+}
+
+/* Botão */
+.plan-btn {
+display: block;
+background-color: white;
+color: var(--brand-red);
+text-decoration: none;
+padding: 12px;
+border-radius: 8px;
+font-weight: 900;
+margin-top: 20px;
+transition: transform 0.2s;
+}
+
+.plan-btn:hover {
+transform: scale(1.05);
+}
+.simples {
+color: #ffffff;/* Letras brancas */
+text-decoration: none;/* Remove o sublinhado */
+font-family: Arial, sans-serif;
+font-weight: bold;/* Negrito conforme a imagem */
+font-size: 18px;
+margin: 0 20px;/* Espaçamento entre os links */
+transition: color 0.3s;
+}
+
+.simples:hover {
+color: #cccccc;/* Muda para cinza claro ao passar o mouse */
+}
+.header-actions { gap: 10px; align-items: center; }
+.header-btn { padding: 10px 15px !important; font-size: 0.7rem !important; white-space: nowrap; box-shadow: 0 0 10px rgba(255,0,0,0.3); }
+.btn-alt { background: #222; border: 1px solid var(--primary); }
+
+/* HERO */
+.hero{ position:relative; height:100vh; overflow:hidden; }
+.hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.3)); z-index:1; }
+
+.carousel-item{
+position:absolute; inset:0; display:flex; align-items:center; padding-left:10%;
+opacity:0; visibility:hidden; transition:.8s; z-index:2;
+}
+.carousel-item.active{ opacity:1; visibility:visible; }
+.hero-content h1{ font-size:3.5rem; font-weight:500; text-transform:uppercase; }
+.hero-content span{ color:var(--primary); }
+
+.btn-main{
+background:var(--primary);
+color:#fff;
+padding:18px 45px;
+border-radius:5px;
+font-weight:800;
+text-decoration:none;
+display:inline-block;
+cursor: pointer;
+}
+
+/* SEÇÃO PLANOS - CARDS MENORES COM LOOP */
+#planos { padding: 100px 0; overflow: hidden; text-align: center; }
+h2 { font-size: 2.8rem; margin-bottom: 50px; text-transform: uppercase; }
+h2 span { color: var(--primary); }
+
+/* Container do Foguete */
+
+
+.rockete-img {
+width:90px!important;/* Tamanho ajustado */
+height:auto;
+position:relative;
+z-index:1;
+filter:drop-shadow(0 0 10px rgba(255,255,255,0.3));
+}
+
+
+.plans-viewport {
+max-width: 1200px;
+margin: 0 auto;
+overflow: hidden;
+padding: 20px 0;
+}
+
+.plans-grid {
+display: flex;
+gap: 25px;
+width: max-content;
+transition: transform 0.5s ease-in-out;
+}
+
+/* CARD MENOR */
+.plan-card {
+flex: 0 0 280px; /* Reduzi o tamanho aqui */
+background: var(--card-bg);
+border-radius: 20px;
+overflow: hidden;
+transition: .4s;
+box-shadow: 0 15px 30px rgba(0,0,0,.4);
+text-align: left;
+border: 1px solid #222;
+}
+
+.plan-header { background: var(--primary); padding: 25px 15px; text-align: center; position: relative; }
+.plan-header h3 { font-size: 2rem; font-weight: 800; margin-bottom: 5px; }
+
+
+.rockete-container { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; }
+.rocket-img { width: 60px; animation: rocketShake 0.15s infinite; }
+
+.price-tag-header { font-size: 1.8rem; font-weight: 800; color: #fff; display: block; }
+.price-tag-header small { font-size: 0.8rem; font-weight: 400; }
+
+.plan-body { padding: 25px 20px; }
+.plan-desc { text-align: center; color: var(--text-muted); margin-bottom: 15px; font-size: 0.85rem; }
+.plan-list { list-style: none; margin-bottom: 15px; }
+.plan-list li { margin-bottom: 8px; font-size: 0.8rem; border-bottom: 1px solid #222; padding-bottom: 4px; }
+.plan-extra-title { text-align: center; font-weight: 700; margin: 15px 0 5px; font-size: 0.8rem; }
+
+.plan-btn {
+display: block;
+margin-top: 20px;
+text-align: center;
+padding: 12px;
+background: var(--primary);
+color: #fff;
+border-radius: 50px;
+text-decoration: none;
+box-shadow: 0 4px 15px red;
+font-size: 0.9rem;
+}
+.atendimento-section {
+background-color: #ff0000; /* Vermelho vibrante */
+text-align: center;
+}
+
+.atendimento-section h2 {
+color: #fff;
+font-size: 2rem;
+font-weight: 800;
+margin-bottom: 40px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.atendimento-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+flex-wrap: wrap;
+max-width: 1200px;
+margin: 0 auto;
+}
+.banner-lord {
+/* Gradiente simulando o design: Vermelho na esquerda, Preto na direita */
+background: linear-gradient(to right, #e60000 60%, #1a1a1a 40%);
+min-height: 450px;
+display: flex;
+align-items: center;
+font-family: 'Arial', sans-serif;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+width: 100%;
+}
+
+.banner-content {
+flex: 1;
+color: white;
+padding: 20px;
+}
+
+.banner-content h1 {
+font-size: 3rem;
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.banner-content p {
+font-size: 1.2rem;
+margin-bottom: 30px;
+max-width: 450px;
+}
+
+.app-buttons {
+display: flex;
+gap: 15px;
+}
+
+.btn-app img {
+height: 50px; /* Ajuste conforme suas imagens */
+}
+
+.banner-image {
+flex: 1;
+display: flex;
+justify-content: flex-end;
+align-items: flex-end;
+}
+
+.banner-image img {
+max-height: 500px; /* Faz a imagem "sair" um pouco do container se desejar */
+object-fit: contain;
+}
+
+
+
+.atendimento-card {
+background: #111; /* Fundo preto dos cards */
+flex: 1;
+min-width: 280px;
+max-width: 450px;
+padding: 20px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+gap: 20px;
+text-decoration: none;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+border: 1px solid rgba(255,255,255,0.1);
+transform: translateY(-25px);
+}
+
+/* Mantém um efeito extra de movimento quando passar o mouse */
+.atendimento-card:hover{
+transform:translateY(-35px); /* Sobe um pouco mais no hover */
+box-shadow:0 15px 30px rgba(0,0,0,0.4);
+transition:transform 0.3s ease;
+}
+
+.atendimento-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.atendimento-icon img {
+width: 45px;
+height: 45px;
+}
+
+.atendimento-text {
+text-align: left;
+color: #fff;
+line-height: 1.4;
+}
+
+.atendimento-text strong {
+display: block;
+font-size: 1.1rem;
+font-weight: 600;
+}
+
+.atendimento-text span {
+font-size: 0.9rem;
+color: #bbb;
+}
+/* Estilização da Seção do Aplicativo */
+.box-empresas {
+background-color: #d70000; /* Vermelho principal da marca */
+background-image: url('../images/bg-hexagones.png'); /* Caso tenha a imagem dos hexágonos */
+background-size: cover;
+background-position: center;
+padding: 60px 0;
+position: relative;
+overflow: hidden;
+color: #fff;
+}
+
+/* Criando o efeito de divisão (Preto na direita) */
+.box-empresas::before {
+content: "";
+position: absolute;
+right: 0;
+top: 0;
+width: 35%; /* Ajuste para cobrir a parte da modelo */
+height: 100%;
+background-color: #1a1a1a; /* Cor preta do lado direito */
+z-index: 1;
+}
+
+.box-empresas .container {
+position: relative;
+z-index: 2;
+display: flex;
+align-items: center;
+}
+
+.conteudo-empresas {
+width: 60%; /* Texto ocupa a maior parte da esquerda */
+padding-right: 20px;
+}
+
+.conteudo-empresas h2 {
+font-size: 48px;
+font-weight: 800;
+text-transform: uppercase;
+margin-bottom: 10px;
+color: #ffffff;
+}
+
+.conteudo-empresas p {
+font-size: 22px;
+line-height: 1.3;
+margin-bottom: 30px;
+}
+
+/* Botões das Lojas */
+.conteudo-empresas a img {
+height: 55px; /* Tamanho padrão para os botões Google/Apple */
+margin-right: 15px;
+transition: transform 0.3s ease;
+}
+
+.conteudo-empresas a img:hover {
+transform: scale(1.05);
+}
+
+
+
+/* VANTAGENS */
+.advantages{ padding: 100px 10%; background-image:url('Design sem nome (1).jpg'); background-size:cover; background-attachment:fixed; position:relative; }
+.advantages::before{ content:""; position:absolute; inset:0; background:rgba(0,0,0,.85); }
+.advantages-container{ position:relative; max-width:900px; margin:auto; }
+.adv-item{ background:rgba(255,255,255,.05); padding:20px; border-left:6px solid var(--primary); margin-bottom:15px; border-radius:12px; }
+
+footer{ background:#000; padding:40px; text-align:center; color:#555; font-size:.8rem; }
+
+
+.app-container {
+position: relative;
+display: inline-block; /* Faz o container ter o tamanho exato da imagem */
+width: 100%;
+max-width: 1000px; /* Ajuste conforme necessário */
+}
+
+.main-banner {
+width: 100%;
+display: block;
+}
+
+.store-buttons-overlay {
+position: absolute;
+bottom: 23%; /* Ajuste para subir ou descer os botões */
+left: 7.5%;
+gap:10px;/* Espaço entre os dois botões */
+}
+
+.btn-link img {
+height: 48px; /* Altura aproximada para cobrir o desenho da imagem */
+width: auto;
+display: block;
+border-radius: 5px;
+transition: transform 0.2s;
+}
+
+.btn-link img:hover {
+transform: scale(1.05); /* Efeito de clique */
+}
+
+/* ===========================================
+   SEÇÃO DO APLICATIVO (BANNER SOBREPOSTO)
+   =========================================== */
+
+.app-section {
+max-width:1500px;
+padding:10px 0;
+}
+
+
+.app-container {
+position: relative;
+max-width:1500px;
+margin: -320px 0 0; /* remove o auto */
+overflow: hidden;
+border-radius: 20px;
+z-index: 5;
+}
+
+
+.app-bg {
+width: 100%;
+max-width: 1500px;
+height: auto;
+display: block;
+object-fit: cover; /* mantém proporção sem distorcer */
+}
+
+.app-stores {
+position: absolute;
+display: flex;
+gap:15px;/* Espaço entre os dois botões */
+bottom:15%;/* Ajuste essa % para subir ou descer os botões na imagem */
+left:8%;/* Ajuste essa % para mover para os lados */
+z-index:10;
+}
+
+.app-stores a img {
+height: 50px; /* Tamanho padrão de botões de loja */
+width: auto;
+transition: transform 0.3s ease, filter 0.3s ease;
+filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+/* Efeito de destaque ao passar o mouse */
+.app-stores a img:hover {
+transform: scale(1.08);
+filter: brightness(1.2) drop-shadow(0 6px 12px rgba(255,0,0,0.4));
+}
+
+.contact-link {
+color: inherit; /* Mantém a cor definida no container pai */
+text-decoration: none; /* Remove o sublinhado */
+transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+color: #ffffff; /* Cor de destaque ao passar o mouse */
+text-decoration: underline;
+}
+
+.social-icon {
+text-decoration: none;
+font-size: 1.2rem;
+margin-left: 5px;
+}
+
+/* Container principal do contato no rodapé */
+.footer-contact-info {
+display: flex;
+flex-direction: column;
+gap: 12px;
+align-items: center; /* Centraliza se o rodapé for centralizado */
+}
+
+/* Estilo dos links de telefone */
+.footer-link {
+color: #ffffff;
+text-decoration: none;
+font-size: 1rem;
+font-weight: 600;
+transition: color 0.3s ease;
+display: flex;
+align-items: center;
+gap:8px;
+}
+
+.footer-link:hover {
+color: #ff0000; /* Destaque em vermelho ao passar o mouse */
+}
+
+ /* Garante que o botão apareça e as barras sejam visíveis */
+            .menu-mobile-btn { 
+                display: none; 
+                flex-direction: column; 
+                gap: 5px; 
+                cursor: pointer; 
+                z-index: 10001; 
+                position: relative;
+                padding: 10px;
+            }
+            .menu-mobile-btn span { 
+                display: block; 
+                width: 30px; 
+                height: 3px; 
+                background-color: #fff; 
+                transition: 0.4s; 
+                border-radius: 2px;
+            }
+
+            @media (max-width: 992px) {
+                #main-header {
+                    display: flex !important;
+                    justify-content: space-between !important;
+                    align-items: center !important;
+                    padding: 0 20px !important;
+                }
+                .menu-mobile-btn { display: flex !important; }
+                
+                /* Configuração do Menu Lateral */
+                .header-actions {
+                    position: fixed !important;
+                    top: 0 !important;
+                    right: -100% !important;
+                    width: 75% !important;
+                    height: 100vh !important;
+                    background: #050505 !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                    gap: 25px !important;
+                    transition: 0.5s ease !important;
+                    z-index: 10000 !important;
+                    box-shadow: -5px 0 15px rgba(0,0,0,0.5) !important;
+                }
+
+                .header-actions.active { right: 0 !important; }
+
+                /* Efeito de transformar o Hambúrguer em X */
+.menu-mobile-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-mobile-btn.active span:nth-child(2) { opacity: 0; }
+.menu-mobile-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.header-actions a {
+font-size: 1.2rem !important;
+color: #fff !important;
+text-decoration: none !important;
+width: 100%;
+text-align: center;
+                }
+     }
+;
+/* Item do Instagram */
+.footer-contact-item{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.follow-text {
+font-size:0.9rem;
+font-weight:bold;
+color: #bbb;
+text-transform: uppercase;
+}
+
+.instagram-link img {
+width:28px; /* Tamanho ideal para rodapé */
+height:28px;
+display:block;
+transition:transform 0.3s ease;
+}
+
+.instagram-link:hover img {
+transform: scale(1.2) rotate(5deg); /* Efeito dinâmico no hover */
+}
+/* Camada que flutua sobre a imagem */
+.app-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+align-items: center; /* Centraliza o texto verticalmente */
+padding-left: 7%;/* Afastamento da borda esquerda */
+z-index: 10;
+}
+
+.app-content {
+max-width:500px; /* Impede que o texto longo cubra a modelo na foto */
+}
+
+.app-title {
+color: var(--text-light);
+font-size: 3rem;
+font-weight: 800;
+margin-bottom: 15px;
+text-transform: uppercase;
+line-height: 1;
+}
+
+.app-text {
+color: var(--text-light);
+font-size: 1.1rem;
+line-height: 1.6;
+margin-bottom: 30px;
+text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+
+.container {
+display: flex;
+justify-content: space-around;
+align-items: center;
+background-color: #111111; /* Dark background from image */
+padding: 30px;
+color: white;
+flex-wrap: wrap; /* Allows wrapping on small screens */
+gap: 20px;
+max-width: 0 auto;
+}
+
+.item {
+display: flex;
+align-items: center;
+text-decoration: none;
+color: white;
+transition: opacity 0.3s;
+}
+
+.item:hover {
+opacity: 0.8;
+}
+
+/* Styling the icons (using placeholder sizes) */
+.icon {
+width: 40px;
+height: 40px;
+margin-right: 15px;
+filter: invert(1); /* Makes black icons white if using local images */
+}
+
+.text {
+font-size: 14px;
+font-weight: bold;
+max-width: 200px;
+line-height: 1.2;
+}
+/* Container dos Botões Juntos */
+.app-stores {
+display: flex;
+gap: 15px; /* Espaçamento entre as duas lojas */
+align-items: center;
+}
+
+.app-stores a img {
+height: 50px; /* Altura padrão para as badges */
+width: auto;
+transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.app-stores a img:hover {
+transform: scale(1.05);
+filter: brightness(1.1);
+}
+
+.app-stores {
+position: absolute;
+display: flex;
+gap: 13px;
+bottom:27%;
+left:7.5%;
+pointer-events:auto;
+}
+
+.app-stores a img {
+height: 67px;
+width: 183px;
+display: block;
+object-fit: contain; /* Garante que a imagem do botão não distorça ao esticar */
+transition: transform 0.2s ease;
+}
+
+
+
+
+
+.perfil-section {
+padding: 100px 5%;
+background-color: #f9f9f9; /* Fundo claro para destacar os cards */
+text-align: center;
+color: #000;
+}
+
+.perfil-section h2 { font-size: 2.8rem; margin-bottom: 10px; text-transform: uppercase; color: #000; }
+.perfil-section h2 span { color: var(--primary); }
+
+.perfil-container {
+display: flex;
+justify-content: center;
+margin-top: 60px;
+flex-wrap: nowrap; /* Garante que fiquem lado a lado no PC */
+}
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px;
+border-radius: 25px;
+overflow: visible; /* IMPORTANTE: para o objeto sair do card */
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding-bottom: 50px;
+transition: transform 0.3s ease;
+}
+
+.card-red { background: linear-gradient(180deg, #ff0000 0%, #a80000 100%); }
+.card-black { background: #1a1a1a; }
+
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover; border-radius: 25px; z-index: 1;
+}
+
+.perfil-info { position: relative; z-index: 2; color: #fff; padding: 0 20px; text-align: center; }
+.perfil-info h3 { font-size: 1.8rem; font-weight: 800; }v
+
+/* OBJETOS FLUTUANTES */
+/* IMAGENS PNG (AJUSTADAS PARA PARECEREM DO MESMO TAMANHO) */
+/* ===========================================
+   CSS SESSÃO PERFIL (ITENS UNIFORMES)
+   =========================================== */
+.perfil-section {
+padding: 100px 5% 180px 5%; /* Espaço extra no fundo para os itens não cortarem */
+background-color: #ffffff;
+text-align: center;
+color: #000;
+}
+
+.perfil-section h2 {
+font-size: 2.8rem;
+font-weight: 800;
+margin-bottom: 10px;
+text-transform: uppercase;
+}
+
+.perfil-section h2 span { color: #ff0000; }
+
+.perfil-container {
+justify-content: center;gap: 30px;
+margin-top:80px;
+}
+
+/* ================= MENU MOBILE ================= */
+.menu-mobile-btn{
+    display:none;
+    flex-direction:column;
+    gap:6px;
+    cursor:pointer;
+}
+
+.menu-mobile-btn span{
+    width:26px;
+    height:3px;
+    background:#fff;
+    border-radius:2px;
+    transition:0.4s;
+}
+
+/* Animação X */
+.menu-mobile-btn.active span:nth-child(1){
+    transform:rotate(45deg) translate(5px,5px);
+}
+.menu-mobile-btn.active span:nth-child(2){
+    opacity:0;
+}
+.menu-mobile-btn.active span:nth-child(3){
+    transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px){
+
+    .menu-mobile-btn{
+        display:flex;
+    }
+
+    .header-actions{
+        position:absolute;
+        top:80px;
+        left:0;
+        width:100%;
+        background:#000;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+        padding:30px 0;
+
+        /* ESCONDIDO */
+        opacity:0;
+        pointer-events:none;
+        transform:translateY(-10px);
+        transition:0.4s;
+    }
+
+    .header-actions.active{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(0);
+    }
+
+    .header-actions a{
+        font-size:1.1rem;
+    }
+}
+
+.perfil-card {
+position: relative;
+height: 480px;
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible; /* Permite que o PNG saia do card */
+z-index: 1;
+}
+
+.card-red { background: linear-gradient(180deg, #ff0000 0%, #a80000 100%); }
+.card-black { background: #1a1a1a; }
+
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover;
+border-radius: 30px;
+z-index: 1;
+position:relative;
+z-index:2;
+text-align:left;
+}
+
+.perfil-info h3 {font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+
+/* ===========================================
+   ITENS PNG - AJUSTE DE TAMANHO VISUAL
+   =========================================== */
+/* ===========================================
+   CSS SESSÃO PERFIL - AJUSTADO (MAIOR E MAIS ALTO)
+   =========================================== */
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px; /* Aumentei um pouco a altura do card */
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible;
+z-index: 1;
+}
+
+/* ITENS PNG - CONFIGURAÇÃO DE TAMANHO E POSIÇÃO */
+.floating-item {
+position: absolute;
+z-index: 10;
+filter: drop-shadow(0 30px 25px rgba(0,0,0,0.5));
+left: 50%;
+transform: translateX(-50%);
+pointer-events: none;
+transition: all 0.3s ease;
+}
+
+/* Aumentei o width para ficarem imponentes 
+   e diminui o bottom negativo para eles subirem 
+*/
+
+.teclado {
+width: 300px;/* Aumentado */
+bottom:-165px;/* Subiu (antes era -85px) */
+}
+
+.notebook {
+width: 300px;/* Aumentado */
+bottom:-165px;/* Subiu (antes era -75px) */
+}
+/* ===========================================
+   SESSÃO PERFIL - EFEITO HOVER E REVELAÇÃO
+   =========================================== */
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px;
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible;
+z-index:1;
+cursor:pointer;
+transition:all 0.5s ease;
+}
+
+/* 1. Efeito de Escurecer o Card (Opacidade Inicial) */
+.perfil-card::after {
+content: "";
+position: absolute;
+inset: 0;
+background: rgba(0, 0, 0, 0.6); /* Escurece o card */
+border-radius: 30px;
+transition: 0.5s ease;
+z-index: 1;
+}
+
+/* Quando passa o mouse, o escuro some */
+.perfil-card:hover::after {
+background: rgba(0, 0, 0, 0.2); /* Fica mais claro */
+}
+
+/* 2. Ajuste das Informações (Letras que sobem) */
+.perfil-info {
+position: relative;
+z-index: 5;
+color: #fff;
+text-align: left;
+transition: transform 0.5s ease; /* Faz as letras subirem */
+transform: translateY(40px); /* Começa um pouco mais baixo */
+}
+
+/* Quando passa o mouse, as letras sobem para a posição original */
+.perfil-card:hover .perfil-info {
+transform: translateY(0);
+}
+
+/* 3. Estilo do Botão Escondido */
+.btn-perfil {
+display: inline-block;
+margin-top: 15px;
+padding: 10px 20px;
+background-color: #fff;
+color: #ff0000;
+text-decoration: none;
+font-weight: 800;
+border-radius: 50px;
+font-size: 0.85rem;
+text-transform: uppercase;
+
+/* Estado inicial: Escondido */
+opacity: 0;
+visibility: hidden;
+transition: 0.4s ease;
+}
+
+/* Quando passa o mouse no card, o botão aparece */
+.perfil-card:hover .btn-perfil {
+opacity: 1;
+visibility: visible;
+}
+
+/* Ajuste da imagem principal para não perder qualidade */
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover;
+border-radius: 30px;
+z-index: 0;
+filter: grayscale(30%); /* Começa um pouco acinzentada */
+transition: 0.5s ease;
+}
+
+.perfil-card:hover .perfil-img-main {
+filter: grayscale(0%);
+transform: scale(1.05); /* Zoom leve na foto de fundo */
+}
+
+/* Itens PNG acompanham o movimento */
+.floating-item {
+position: absolute;
+z-index: 10;
+left: 50%;
+transform: translateX(-50%);
+transition: 0.5s ease;
+}
+
+.perfil-card:hover .floating-item {
+transform: translateX(-50%) translateY(-10px); /* PNG sobe um pouco */
+}
+
+.ps5 {
+width: 300px; /* Aumentado */
+bottom: -140px; /* Subiu (antes era -95px) */
+
+}
+
+/* EFEITO AO PASSAR O MOUSE (OPCIONAL) */
+.perfil-card:hover .floating-item {
+transform: translateX(-50%) translateY(-10px) scale(1.05);
+}
+
+
+/* Red Main Footer Section */
+.footer-main {
+background-color: var(--brand-red);
+padding: 40px 20px 20px 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* Top Row: Logo and Contacts */
+.footer-top {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 40px;
+margin-bottom: 30px;
+flex-wrap: wrap;
+}
+
+.logo-container img {
+height: 60px; /* Adjust based on your actual logo file */
+}
+
+.contact-info {
+display: flex;
+align-items: center;
+gap: 20px;
+font-weight: bold;
+font-size: 14px;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+/* Navigation Buttons */
+.footer-nav {
+display: flex;
+width: 100%;
+max-width: 1000px;
+justify-content: center;
+}
+.nav-btn {
+flex: 1;
+background-color: var(--dark-red);
+color: white;
+text-align: center;
+padding: 15px 0;
+font-weight: bold;
+font-size: 13px;
+border-right: 1px solid rgba(255,255,255,0.1);
+text-transform: uppercase;
+}
+.nav-btn:last-child {
+border-right: none;
+}
+
+.nav-btn:hover {
+background-color: #b30000;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+background-color: var(--footer-black);
+text-align: center;
+padding: 15px;
+font-size: 12px;
+color: #ccc;
+}
+
+/* WhatsApp Floating Button (Lower Right) */
+.whatsapp-float {
+position: fixed;/* fixa na tela, mesmo ao rolar */
+bottom: 20px; /* distância da parte inferior */
+right: 20px;/* distância da borda direita */
+z-index: 9999;/* muito acima de tudo */
+width: 50px;/* tamanho do botão, ajuste se quiser */
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform 0.2s; /* efeito ao passar o mouse */
+background-color: #25D366; /* verde WhatsApp */
+border-radius: 50%;/* deixa redondo */
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1); /* aumenta um pouco ao passar o mouse */
+}
+
+
+
+
+
+/* overlay para contraste */
+.app-bg::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+90deg,
+ rgba(0,0,0,.75),
+        rgba(0,0,0,.2)
+    );
+}
+
+/* conteúdo */
+.app-content{
+position:relative;
+z-index:2;
+max-width:500px;
+padding:80px;
+color:#fff;
+}
+
+.app-content h2{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.app-content p{
+font-size:16px;
+opacity:.8;
+}
+
+
+/* Garante que os ícones fiquem um ao lado do outro */
+.icon-group {
+display: flex;
+flex-direction:row; /* Força ficar lado a lado */
+gap: 8px;/*Espaçamento entre ícones*/
+margin:5px 0;
+/* Tamanho dos ícones (Essencial para funcionar) */
+object-fit:contain;
+border-radius:6px;
+background-color:white;/* Fundo branco para destacar no vermelho */
+padding: 2px;
+}
+
+/* ===============================
+   SEÇÃO APLICATIVO - BOTÕES SOBRE IMAGEM
+   =============================== */
+.aplicativo-section {
+width: 100%;
+background: var(--dark-bg);
+padding: 4px 0;
+position: relative;
+display: flex;
+justify-content: center;
+}
+
+.aplicativo-container {
+position: relative;
+width: 100%;
+max-width: 1500px;
+}
+
+/* Imagem de fundo do aplicativo */
+.aplicativo-bg {
+width: 100%;
+height: 450px;
+border-radius: 30px;
+display: block;
+object-fit: cover;
+}
+
+/* Botões sobrepostos na imagem nos locais exatos da imagem */
+.aplicativo-botoes {
+position: absolute;
+/* Ajuste estes valores conforme posição na sua imagem */
+top: 80%;/* distância do topo da imagem */
+left: 22%;/* centralizado horizontalmente */
+transform: translate(-50%, -50%);
+display: flex;
+gap: 0px; /* espaçamento entre os botões */
+z-index: 2;
+}
+
+.aplicativo-botoes img {
+width: 210px;/* ajuste para bater com tamanho da imagem dos botões */
+height: auto;
+cursor: pointer;
+transition: transform 0.3s ease;
+border-radius: 12px;
+}
+
+.aplicativo-botoes img:hover {
+transform: scale(1.05);
+}
+/* ==========================================================
+   RESPONSIVIDADE COMPLETA - COPIAR E COLAR NO FIM DO ARQUIVO
+   ========================================================== */
+
+/* Estilo do Botão Hambúrguer (Três tracinhos) */
+.menu-mobile-btn {
+
+display: none; /* Escondido no PC */
+flex-direction: column;
+gap: 6px;
+cursor: pointer;
+z-index: 10001;
+}
+
+.menu-mobile-btn span {
+width: 30px;
+height: 3px;
+background-color: #fff;
+transition: 0.4s;
+border-radius: 2px;
+}
+
+/* --- MODO MOBILE --- */
+/* ==========================================================
+   CONFIGURAÇÃO GERAL (DESKTOP/TODOS)
+   ========================================================== */
+
+/* Container dos ícones */
+.icon-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 10px;
+    background-color: black;
+    border-radius: 10px;
+}
+
+.icon-group img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.icon-group img:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* ===== HEADER DESKTOP ===== */
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+/* ==========================================================
+   CONFIGURAÇÃO RESPONSIVA COMPLETA (@media 992px)
+   ========================================================== */
+
+@media (max-width: 992px) {
+    /* 1. HEADER - Ajustado para não sobrar espaço */
+    header, #main-header, .main-header {
+        width: 100% !important;
+        left: 0 !important;
+        margin: 0 !important;
+        padding: 0 15px !important;
+        height: 65px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        position: fixed !important;
+        top: 0 !important;
+        background: #000 !important;
+        z-index: 10001 !important;
+        border-radius: 0 !important;
+    }
+
+    /* 2. MENU LATERAL - Corrigido para vir apenas da DIREITA */
+    .header-actions {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important; /* Escondido na direita */
+        width: 80% !important;
+        height: 100vh !important;
+        background: #050505 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 30px !important;
+        transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0) !important;
+        z-index: 10000 !important;
+        border-left: 2px solid var(--primary);
+        /* Removemos as regras de opacity/transform do outro bloco */
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+    }
+
+    .header-actions.active {
+        right: 0 !important; /* Desliza para dentro */
+    }
+
+    /* 3. SEÇÕES - Impedindo o vácuo cinza */
+    .hero, .page-title, .history-section, .perfil-section, .aplicativo-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* Ajuste para o banner EMPRESA não vazar */
+    .page-title h1 {
+        font-size: 1.8rem !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* 4. BOTÃO HAMBURGUER */
+    .menu-mobile-btn {
+        display: flex !important;
+        margin-left: auto !important;
+    }
+}
+
+
+@media (max-width: 992px) {
+#main-header {
+display: flex !important;
+justify-content: space-between !important;
+align-items: center !important;
+padding: 0 20px !important;
+}
+.menu-mobile-btn { display: flex !important; }
+                
+/* Configuração do Menu Lateral */
+.header-actions {
+position: fixed !important;
+top: 0 !important;
+right: -100% !important;
+width: 75% !important;
+height: 100vh !important;
+background: #050505 !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: center !important;
+align-items: center !important;
+gap: 25px !important;
+transition: 0.5s ease !important;
+z-index: 10000 !important;
+box-shadow: -5px 0 15px rgba(0,0,0,0.5) !important;
+}
+
+.header-actions.active { right: 0 !important; }
+
+/* Efeito de transformar o Hambúrguer em X */
+.menu-mobile-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-mobile-btn.active span:nth-child(2) { opacity: 0; }
+.menu-mobile-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.header-actions a {
+font-size: 1.2rem !important;
+color: #fff !important;
+text-decoration: none !important;
+width: 100%;
+text-align: center;
+}
+}
+
+/* Item do Instagram */
+.footer-contact-item{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.follow-text {
+font-size:0.9rem;
+font-weight:bold;
+color: #bbb;
+text-transform: uppercase;
+}
+
+.instagram-link img {
+width:28px; /* Tamanho ideal para rodapé */
+height:28px;
+display:block;
+transition:transform 0.3s ease;
+}
+
+.instagram-link:hover img {
+transform: scale(1.2) rotate(5deg); /* Efeito dinâmico no hover */
+}
+/* Camada que flutua sobre a imagem */
+.app-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+align-items: center; /* Centraliza o texto verticalmente */
+padding-left: 7%;/* Afastamento da borda esquerda */
+z-index: 10;
+}
+
+.app-content {
+max-width:500px; /* Impede que o texto longo cubra a modelo na foto */
+}
+
+.app-title {
+color: var(--text-light);
+font-size: 3rem;
+font-weight: 800;
+margin-bottom: 15px;
+text-transform: uppercase;
+line-height: 1;
+}
+
+.app-text {
+color: var(--text-light);
+font-size: 1.1rem;
+line-height: 1.6;
+margin-bottom: 30px;
+text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+
+.container {
+display: flex;
+justify-content: space-around;
+align-items: center;
+background-color: #111111; /* Dark background from image */
+padding: 30px;
+color: white;
+flex-wrap: wrap; /* Allows wrapping on small screens */
+gap: 20px;
+max-width: 0 auto;
+}
+
+.item {
+display: flex;
+align-items: center;
+text-decoration: none;
+color: white;
+transition: opacity 0.3s;
+}
+
+.item:hover {
+opacity: 0.8;
+}
+
+/* Styling the icons (using placeholder sizes) */
+.icon {
+width: 40px;
+height: 40px;
+margin-right: 15px;
+filter: invert(1); /* Makes black icons white if using local images */
+}
+
+.text {
+font-size: 14px;
+font-weight: bold;
+max-width: 200px;
+line-height: 1.2;
+}
+/* Container dos Botões Juntos */
+.app-stores {
+display: flex;
+gap: 15px; /* Espaçamento entre as duas lojas */
+align-items: center;
+}
+
+.app-stores a img {
+height: 50px; /* Altura padrão para as badges */
+width: auto;
+transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.app-stores a img:hover {
+transform: scale(1.05);
+filter: brightness(1.1);
+}
+
+.app-stores {
+position: absolute;
+display: flex;
+gap: 13px;
+bottom:27%;
+left:7.5%;
+pointer-events:auto;
+}
+
+.app-stores a img {
+height: 67px;
+width: 183px;
+display: block;
+object-fit: contain; /* Garante que a imagem do botão não distorça ao esticar */
+transition: transform 0.2s ease;
+}
+
+
+
+
+
+.perfil-section {
+padding: 100px 5%;
+background-color: #f9f9f9; /* Fundo claro para destacar os cards */
+text-align: center;
+color: #000;
+}
+
+.perfil-section h2 { font-size: 2.8rem; margin-bottom: 10px; text-transform: uppercase; color: #000; }
+.perfil-section h2 span { color: var(--primary); }
+
+.perfil-container {
+display: flex;
+justify-content: center;
+margin-top: 60px;
+flex-wrap: nowrap; /* Garante que fiquem lado a lado no PC */
+}
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px;
+border-radius: 25px;
+overflow: visible; /* IMPORTANTE: para o objeto sair do card */
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding-bottom: 50px;
+transition: transform 0.3s ease;
+}
+
+.card-red { background: linear-gradient(180deg, #ff0000 0%, #a80000 100%); }
+.card-black { background: #1a1a1a; }
+
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover; border-radius: 25px; z-index: 1;
+}
+
+.perfil-info { position: relative; z-index: 2; color: #fff; padding: 0 20px; text-align: center; }
+.perfil-info h3 { font-size: 1.8rem; font-weight: 800; }v
+
+/* OBJETOS FLUTUANTES */
+/* IMAGENS PNG (AJUSTADAS PARA PARECEREM DO MESMO TAMANHO) */
+/* ===========================================
+   CSS SESSÃO PERFIL (ITENS UNIFORMES)
+   =========================================== */
+.perfil-section {
+padding: 100px 5% 180px 5%; /* Espaço extra no fundo para os itens não cortarem */
+background-color: #ffffff;
+text-align: center;
+color: #000;
+}
+
+.perfil-section h2 {
+font-size: 2.8rem;
+font-weight: 800;
+margin-bottom: 10px;
+text-transform: uppercase;
+}
+
+.perfil-section h2 span { color: #ff0000; }
+
+.perfil-container {
+justify-content: center;gap: 30px;
+margin-top:80px;
+}
+
+/* ================= MENU MOBILE ================= */
+.menu-mobile-btn{
+display:none;
+flex-direction:column;
+
+cursor:pointer;
+}
+
+.menu-mobile-btn span{width:26px;
+height:3px;
+background:#fff;
+border-radius:2px;
+transition:0.4s;
+}
+
+/* Animação X */
+.menu-mobile-btn.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+.menu-mobile-btn.active span:nth-child(2){
+opacity:0;
+}
+.menu-mobile-btn.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px){
+
+    .menu-mobile-btn{
+display:flex;
+}
+
+    .header-actions{
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:#000;
+flex-direction:column;
+align-items:center;
+gap:20px;
+padding:30px 0;
+/* ESCONDIDO */
+opacity:0;
+pointer-events:none;
+transform:translateY(-10px);
+transition:0.4s;
+}
+
+.header-actions.active{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(0);
+    }
+
+.header-actions a{
+font-size:1.1rem;
+}
+}
+
+.perfil-card {
+position: relative;
+height: 480px;
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible; /* Permite que o PNG saia do card */
+z-index: 1;
+}
+
+.card-red { background: linear-gradient(180deg, #ff0000 0%, #a80000 100%); }
+.card-black { background: #1a1a1a; }
+
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover;
+border-radius: 30px;
+z-index: 1;
+position:relative;
+z-index:2;
+text-align:left;
+}
+
+.perfil-info h3 {font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+
+/* ===========================================
+   ITENS PNG - AJUSTE DE TAMANHO VISUAL
+   =========================================== */
+/* ===========================================
+   CSS SESSÃO PERFIL - AJUSTADO (MAIOR E MAIS ALTO)
+   =========================================== */
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px; /* Aumentei um pouco a altura do card */
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible;
+z-index: 1;
+}
+
+/* ITENS PNG - CONFIGURAÇÃO DE TAMANHO E POSIÇÃO */
+.floating-item {
+position: absolute;
+z-index: 10;
+filter: drop-shadow(0 30px 25px rgba(0,0,0,0.5));
+left: 50%;
+transform: translateX(-50%);
+pointer-events: none;
+transition: all 0.3s ease;
+}
+
+/* Aumentei o width para ficarem imponentes 
+   e diminui o bottom negativo para eles subirem 
+*/
+
+.teclado {
+width: 300px;/* Aumentado */
+bottom:-165px;/* Subiu (antes era -85px) */
+}
+
+.notebook {
+width: 300px;/* Aumentado */
+bottom:-165px;/* Subiu (antes era -75px) */
+}
+/* ===========================================
+   SESSÃO PERFIL - EFEITO HOVER E REVELAÇÃO
+   =========================================== */
+
+.perfil-card {
+position: relative;
+width: 350px;
+height: 500px;
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 40px 25px;
+overflow: visible;
+z-index:1;
+cursor:pointer;
+transition:all 0.5s ease;
+}
+
+/* 1. Efeito de Escurecer o Card (Opacidade Inicial) */
+.perfil-card::after {
+content: "";
+position: absolute;
+inset: 0;
+background: rgba(0, 0, 0, 0.6); /* Escurece o card */
+border-radius: 30px;
+transition: 0.5s ease;
+z-index: 1;
+}
+
+/* Quando passa o mouse, o escuro some */
+.perfil-card:hover::after {
+background: rgba(0, 0, 0, 0.2); /* Fica mais claro */
+}
+
+/* 2. Ajuste das Informações (Letras que sobem) */
+.perfil-info {
+position: relative;
+z-index: 5;
+color: #fff;
+text-align: left;
+transition: transform 0.5s ease; /* Faz as letras subirem */
+transform: translateY(40px); /* Começa um pouco mais baixo */
+}
+
+/* Quando passa o mouse, as letras sobem para a posição original */
+.perfil-card:hover .perfil-info {
+transform: translateY(0);
+}
+
+/* 3. Estilo do Botão Escondido */
+.btn-perfil {
+display: inline-block;
+margin-top: 15px;
+padding: 10px 20px;
+background-color: #fff;
+color: #ff0000;
+text-decoration: none;
+font-weight: 800;
+border-radius: 50px;
+font-size: 0.85rem;
+text-transform: uppercase;
+
+/* Estado inicial: Escondido */
+opacity: 0;
+visibility: hidden;
+transition: 0.4s ease;
+}
+
+/* Quando passa o mouse no card, o botão aparece */
+.perfil-card:hover .btn-perfil {
+opacity: 1;
+visibility: visible;
+}
+
+/* Ajuste da imagem principal para não perder qualidade */
+.perfil-img-main {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+object-fit: cover;
+border-radius: 30px;
+z-index: 0;
+filter: grayscale(30%); /* Começa um pouco acinzentada */
+transition: 0.5s ease;
+}
+
+.perfil-card:hover .perfil-img-main {
+filter: grayscale(0%);
+transform: scale(1.05); /* Zoom leve na foto de fundo */
+}
+
+/* Itens PNG acompanham o movimento */
+.floating-item {
+position: absolute;
+z-index: 10;
+left: 50%;
+transform: translateX(-50%);
+transition: 0.5s ease;
+}
+
+.perfil-card:hover .floating-item {
+transform: translateX(-50%) translateY(-10px); /* PNG sobe um pouco */
+}
+
+.ps5 {
+width: 300px; /* Aumentado */
+bottom: -140px; /* Subiu (antes era -95px) */
+
+}
+
+/* EFEITO AO PASSAR O MOUSE (OPCIONAL) */
+.perfil-card:hover .floating-item {
+transform: translateX(-50%) translateY(-10px) scale(1.05);
+}
+
+
+/* Red Main Footer Section */
+.footer-main {
+background-color: var(--brand-red);
+padding: 40px 20px 20px 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* Top Row: Logo and Contacts */
+.footer-top {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 40px;
+margin-bottom: 30px;
+flex-wrap: wrap;
+}
+
+.logo-container img {
+height: 60px; /* Adjust based on your actual logo file */
+}
+
+.contact-info {
+display: flex;
+align-items: center;
+gap: 20px;
+font-weight: bold;
+font-size: 14px;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+/* Navigation Buttons */
+.footer-nav {
+display: flex;
+width: 100%;
+max-width: 1000px;
+justify-content: center;
+}
+.nav-btn {
+flex: 1;
+background-color: var(--dark-red);
+color: white;
+text-align: center;
+padding: 15px 0;
+font-weight: bold;
+font-size: 13px;
+border-right: 1px solid rgba(255,255,255,0.1);
+text-transform: uppercase;
+}
+.nav-btn:last-child {
+border-right: none;
+}
+
+.nav-btn:hover {
+background-color: #b30000;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+background-color: var(--footer-black);
+text-align: center;
+padding: 15px;
+font-size: 12px;
+color: #ccc;
+}
+
+/* WhatsApp Floating Button (Lower Right) */
+.whatsapp-float {
+position: fixed;/* fixa na tela, mesmo ao rolar */
+bottom: 20px; /* distância da parte inferior */
+right: 20px;/* distância da borda direita */
+z-index: 9999;/* muito acima de tudo */
+width: 50px;/* tamanho do botão, ajuste se quiser */
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform 0.2s; /* efeito ao passar o mouse */
+background-color: #25D366; /* verde WhatsApp */
+border-radius: 50%;/* deixa redondo */
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1); /* aumenta um pouco ao passar o mouse */
+}
+
+
+
+
+
+/* overlay para contraste */
+.app-bg::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+90deg,
+ rgba(0,0,0,.75),
+        rgba(0,0,0,.2)
+    );
+}
+
+/* conteúdo */
+.app-content{
+position:relative;
+z-index:2;
+max-width:500px;
+padding:80px;
+color:#fff;
+}
+
+.app-content h2{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.app-content p{
+font-size:16px;
+opacity:.8;
+}
+
+
+/* Garante que os ícones fiquem um ao lado do outro */
+.icon-group {
+display: flex;
+flex-direction:row; /* Força ficar lado a lado */
+gap: 8px;/*Espaçamento entre ícones*/
+margin:5px 0;
+/* Tamanho dos ícones (Essencial para funcionar) */
+object-fit:contain;
+border-radius:6px;
+background-color:white;/* Fundo branco para destacar no vermelho */
+padding: 2px;
+}
+
+/* ===============================
+   SEÇÃO APLICATIVO - BOTÕES SOBRE IMAGEM
+   =============================== */
+.aplicativo-section {
+width: 100%;
+background: var(--dark-bg);
+padding: 4px 0;
+position: relative;
+display: flex;
+justify-content: center;
+}
+
+.aplicativo-container {
+position: relative;
+width: 100%;
+max-width: 1500px;
+}
+
+/* Imagem de fundo do aplicativo */
+.aplicativo-bg {
+width: 100%;
+height: 450px;
+border-radius: 30px;
+display: block;
+object-fit: cover;
+}
+
+/* Botões sobrepostos na imagem nos locais exatos da imagem */
+.aplicativo-botoes {
+position: absolute;
+/* Ajuste estes valores conforme posição na sua imagem */
+top: 80%;/* distância do topo da imagem */
+left: 22%;/* centralizado horizontalmente */
+transform: translate(-50%, -50%);
+display: flex;
+gap: 0px; /* espaçamento entre os botões */
+z-index: 2;
+}
+
+.aplicativo-botoes img {
+width: 210px;/* ajuste para bater com tamanho da imagem dos botões */
+height: auto;
+cursor: pointer;
+transition: transform 0.3s ease;
+border-radius: 12px;
+}
+
+.aplicativo-botoes img:hover {
+transform: scale(1.05);
+}
+/* ==========================================================
+   RESPONSIVIDADE COMPLETA - COPIAR E COLAR NO FIM DO ARQUIVO
+   ========================================================== */
+
+/* Estilo do Botão Hambúrguer (Três tracinhos) */
+.menu-mobile-btn {
+
+display: none; /* Escondido no PC */
+flex-direction: column;
+gap: 6px;
+cursor: pointer;
+z-index: 10001;
+}
+
+.menu-mobile-btn span {
+width: 30px;
+height: 3px;
+background-color: #fff;
+transition: 0.4s;
+border-radius: 2px;
+}
+/* --- MODO MOBILE --- */
+/* ==========================================================
+   CONFIGURAÇÃO GERAL (DESKTOP/TODOS)
+   ========================================================== */
+
+/* Container dos ícones */
+@media(max-width: 992px) {
+
+    .main-header {
+
+        margin: 0;          
+
+        border-radius: 0;    
+
+        padding: 0 15px;
+
+        height: 55px;        
+
+        display: flex !important;
+
+        justify-content: space-between !important;
+
+        align-items: center !important;
+
+    }
+
+
+
+    .header-inner {
+
+        display: flex !important;
+
+        flex-direction: row !important;
+
+        justify-content: space-between !important;
+
+        width: 100%;
+
+    }
+
+
+
+    .logo img {
+
+        height: 35px;
+
+    }
+
+
+
+    .menu-mobile-btn {
+
+        display: flex;
+
+        margin: 0;
+
+    }
+
+
+
+    .header-actions {
+
+        position: fixed;
+
+        top: 0;
+
+        right: -100%;
+
+        width: 80%;
+
+        height: 100vh;
+
+        background: #050505;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 25px;
+
+        transition: 0.5s ease-in-out;
+
+        z-index: 10000;
+
+        box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+
+    }
+
+
+
+    .header-actions.active {
+
+        right: 0;
+
+    }
+
+
+
+    /* Animação do X */
+
+    .menu-mobile-btn.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+
+    .menu-mobile-btn.active span:nth-child(2) { opacity: 0; }
+
+    .menu-mobile-btn.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+
+
+    .history-container {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+   
+
+    .history-text {
+
+        text-align: center;
+
+    }
+
+   
+
+    .history-text h2 {
+
+        font-size: 2rem;
+
+    }
+
+}

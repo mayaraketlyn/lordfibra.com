@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f2f2f2;
+    color: #333;
+}
+
+/* TOPO */
+.page-top {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 50px 10%;
+    position: relative;
+}
+
+.page-top h1 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.breadcrumb {
+    position: absolute;
+    right: 10%;
+    bottom: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* FAIXA VERMELHA */
+.page-top::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background: #d30000;
+}
+
+/* SECTION */
+.contact-section {
+    padding: 60px 10%;
+    background-color: #f2f2f2;
+}
+
+/* TÍTULO */
+.contact-section h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    color: #1a1a1a;
+    font-weight: 800;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+/* CONTAINER */
+.contact-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* FORM */
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form p {
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    color: #333;
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: none;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 15px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #d30000;
+}
+
+/* INFO */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARDS */
+.info-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.info-card i {
+    font-size: 1.6rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.info-card h4 {
+    margin-bottom: 10px;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.info-card p.highlight {
+    color: #d30000;
+    font-weight: 600;
+}
